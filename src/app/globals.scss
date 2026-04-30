@@ -78,24 +78,13 @@ body {
 #main-app {
   flex: 1;
 
-  .top-section {
-    margin-top: 100px;
+  @mixin section-rule {
     position: relative;
     padding-top: calc(75px + 1rem);
     background: var(--main-container-bg);
     padding-bottom: 2.5rem;
-
-    .top-section-header {
-      .profile-img {
-        max-width: 160px;
-        height: auto;
-        position: absolute;
-        left: 50%;
-        margin-left: -80px;
-        top: -80px;
-        border: 8px solid var(--main-container-bg);
-      }
-    }
+    margin-bottom: 2.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
 
     @media (min-width: 992px) {
       max-width: 815px;
@@ -112,6 +101,27 @@ body {
 
     @media (min-width: 1400px) {
       max-width: 980px;
+    }
+  }
+
+  .section {
+    @include section-rule;
+  }
+
+  .top-section {
+    @include section-rule;
+    margin-top: 100px;
+
+    .top-section-header {
+      .profile-img {
+        max-width: 160px;
+        height: auto;
+        position: absolute;
+        left: 50%;
+        margin-left: -80px;
+        top: -80px;
+        border: 8px solid var(--main-container-bg);
+      }
     }
   }
 
@@ -134,4 +144,19 @@ body {
 
 .limit-max-width {
   max-width: 700px;
+}
+
+.btn-outline-custom {
+
+  [data-bs-theme="dark"] & {
+    @extend .btn-outline-light;
+  }
+
+  [data-bs-theme="light"] & {
+    @extend .btn-outline-dark;
+
+    &:hover {
+      background-color: var(--bs-body-color);
+    }
+  }
 }

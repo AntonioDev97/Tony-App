@@ -40,7 +40,7 @@ const Navbar: React.FC = () => {
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/coming-soon" className={`nav-link d-flex flex-column align-items-center ${pathname === '/projects' ? 'active' : ''}`}>
+              <Link href="/projects" className={`nav-link d-flex flex-column align-items-center ${pathname === '/projects' || pathname.startsWith('/projects') ? 'active' : ''}`}>
                 <span className="icon-holder"><i className="bi bi-suitcase-lg-fill"></i></span>
                 <span className="nav-text">Projects</span>
               </Link>

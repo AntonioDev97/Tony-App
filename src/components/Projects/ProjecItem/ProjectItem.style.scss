@@ -1,0 +1,46 @@
+.project-element {
+    background-color: var(--bs-body-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+
+    .project-thumb-container {
+        display: flex;
+        align-items: center;
+        background-color: var(--main-container-bg);
+        border-radius: .5rem;
+
+        .project-thumb {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            max-height: 177px;
+        }
+    }
+
+    .project-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        row-gap: 1.8rem;
+
+        .view-btn {
+            min-width: 5.6rem;
+
+        }
+    }
+
+    @media (max-width: 992px) {
+        padding: 1rem;
+
+        .view-btn {
+            flex: 1 1 100%;
+        }
+
+        .project-subtitle {
+            margin-bottom: .8rem !important;
+        }
+    }
+}

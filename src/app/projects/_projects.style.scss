@@ -1,0 +1,36 @@
+#projects-page {
+    .intro-holder {
+        .intro-name {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 0.2rem;
+            color: var(--font-color-00);
+        }
+    }
+
+    .btn-two {
+        padding: 0.2rem 1.5rem !important;
+        letter-spacing: .02rem;
+        min-height: 46.77px;
+    }
+
+    .projects-list {
+        padding: 3rem;
+
+        .project-title {
+            color: var(--font-color-00);
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+
+        .project-subtitle {
+            font-size: 0.875rem;
+            color: var(--font-color-00);
+            font-weight: bold;
+        }
+
+        @media (max-width: 991.98px) {
+            padding: 3rem 1.5rem;
+        }
+    }
+}
