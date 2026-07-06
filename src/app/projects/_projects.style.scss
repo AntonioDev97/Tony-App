@@ -34,3 +34,20 @@
         }
     }
 }
+
+.project-details-page {
+    .key-results {
+        .item {
+            .item-icon {
+                font-size: 2rem;
+                color: var(--primary-color);
+            }
+
+            .key-data {
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--font-color-00);
+            }
+        }
+    }
+}
