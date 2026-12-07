@@ -17,18 +17,18 @@ const FloatingButtons: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        // Initialize Bootstrap tooltips
+        // One delegated Bootstrap tooltip on <body>: every [data-bs-toggle="tooltip"] element gets its
+        // tooltip on first hover, including elements rendered later (navigation, lists, hot reload).
         const initTooltips = async () => {
             const { Tooltip } = await import('bootstrap');
-            const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-            tooltipElements.forEach((element) => {
-                const existingTooltip = Tooltip.getInstance(element);
-                if (!existingTooltip) {
-                    new Tooltip(element);
-                }
-            });
+            if (!Tooltip.getInstance(document.body)) {
+                new Tooltip(document.body, { selector: '[data-bs-toggle="tooltip"]' });
+            }
         };
+        initTooltips();
+    }, []);
 
+    useEffect(() => {
         // Cleanup tooltips for removed elements
         const cleanupTooltips = async () => {
             const backToTopBtn = document.querySelector('.back-to-top[data-bs-toggle="tooltip"]');
@@ -40,7 +40,6 @@ const FloatingButtons: React.FC = () => {
             }
         };
 
-        initTooltips();
         cleanupTooltips();
     }, [showBackToTop]);
 

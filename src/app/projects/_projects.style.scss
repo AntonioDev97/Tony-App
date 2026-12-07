@@ -1,0 +1,397 @@
+#projects-page {
+    .intro-holder {
+        .intro-name {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 0.2rem;
+            color: var(--font-color-00);
+        }
+    }
+
+    .btn-two {
+        padding: 0.2rem 1.5rem !important;
+        letter-spacing: .02rem;
+        min-height: 46.77px;
+    }
+
+    .projects-list {
+        padding: 3rem;
+
+        .project-title {
+            color: var(--font-color-00);
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+
+        .project-subtitle {
+            font-size: 0.875rem;
+            color: var(--font-color-00);
+            font-weight: bold;
+        }
+
+        @media (max-width: 991.98px) {
+            padding: 3rem 1.5rem;
+        }
+    }
+
+    // "Trusted by" logo wall at the bottom of the page
+    .clients-section {
+        padding: 3rem;
+
+        @media (max-width: 991.98px) {
+            padding: 3rem 1.5rem;
+        }
+
+        .clients-heading {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: .03rem;
+            color: var(--font-color-00);
+            margin-bottom: 1rem;
+        }
+
+        .clients-intro {
+            max-width: 640px;
+            line-height: 1.7;
+            margin-bottom: 2.25rem;
+        }
+
+        .clients-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0;
+        }
+
+        // White tiles keep every brand's original colors readable in both themes
+        .client-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 84px;
+            padding: .9rem 1.1rem;
+            background: #ffffff;
+            border-radius: .6rem;
+            box-shadow: 0 .125rem .375rem rgba(0, 0, 0, .12);
+            transition: transform .25s ease, box-shadow .25s ease;
+
+            .client-logo {
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+                filter: grayscale(1);
+                opacity: .75;
+                transition: filter .25s ease, opacity .25s ease;
+            }
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 .6rem 1.25rem rgba(0, 0, 0, .18);
+
+                .client-logo {
+                    filter: none;
+                    opacity: 1;
+                }
+            }
+
+            @media (max-width: 575.98px) {
+                width: calc(50% - .5rem);
+                height: 76px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .client-tile,
+            .client-tile .client-logo {
+                transition: none;
+            }
+
+            .client-tile:hover {
+                transform: none;
+            }
+        }
+    }
+}
+
+/* Case study pages (layout based on the Profolio case-study template) */
+.project-details-page {
+    --highlight-color: #629feb;
+
+    [data-bs-theme="light"] & {
+        --highlight-color: #3583e5;
+    }
+
+    // Cards below the intro don't need room for the floating profile image
+    #main-app & .section:not(.top-section) {
+        padding: 3rem;
+        border-radius: .5rem;
+
+        @media (max-width: 991.98px) {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    // Justify long-form text (paragraphs and long list items), but not on narrow screens
+    @media (min-width: 768px) {
+        .case-study-intro p,
+        .case-study-section-content > p,
+        .case-study-section-content li,
+        .result-data-desc p {
+            text-align: justify;
+        }
+    }
+
+    .top-section .intro-name {
+        margin-top: .75rem;
+        margin-bottom: 2.25rem !important;
+    }
+
+    .case-study-intro {
+        p {
+            line-height: 1.8;
+        }
+    }
+
+    .case-study-section-content {
+        p,
+        li {
+            line-height: 1.7;
+        }
+    }
+
+    .key-results {
+        .item {
+            .item-icon {
+                font-size: 2rem;
+                color: var(--highlight-color);
+            }
+
+            .key-data {
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--font-color-00);
+
+                @media (max-width: 767.98px) {
+                    font-size: 1.5rem;
+                }
+            }
+
+            .data-desc {
+                font-size: .875rem;
+            }
+        }
+    }
+
+    .case-study-heading {
+        font-size: 1.65rem;
+        color: var(--font-color-00);
+    }
+
+    .case-study-section-content {
+        h4 {
+            font-size: 1.125rem;
+            color: var(--font-color-00);
+        }
+
+        li strong {
+            color: var(--font-color-00);
+        }
+    }
+
+    .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 1rem;
+
+        .tech-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            padding: 1.1rem .5rem;
+            background: var(--bs-body-bg);
+            border-radius: .5rem;
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--font-color-00);
+            text-align: center;
+            transition: transform .2s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+            }
+
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+
+    .cloud-card {
+        padding: 1.1rem 1.25rem;
+        background: var(--bs-body-bg);
+        border-radius: .5rem;
+        border-left: 4px solid #1192e8;
+
+        .cloud-card-logo {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+        }
+
+        .cloud-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--font-color-00);
+            margin: .1rem 0 .35rem;
+        }
+
+        p {
+            font-size: .9375rem;
+            line-height: 1.6;
+        }
+    }
+
+    .ai-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--bs-body-bg);
+        border-radius: .75rem;
+        overflow: hidden;
+        transition: transform .2s ease, box-shadow .2s ease;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .15);
+        }
+
+        .ai-card-art {
+            padding: .75rem .75rem 0;
+            background:
+                radial-gradient(circle at 80% 0%, rgba(165, 110, 255, .18), transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(15, 98, 254, .14), transparent 55%);
+
+            svg {
+                display: block;
+                width: 100%;
+                height: auto;
+                font-family: inherit;
+            }
+        }
+
+        .ai-card-body {
+            padding: 1rem 1.25rem 1.4rem;
+
+            p {
+                font-size: .9375rem;
+            }
+        }
+
+        .ai-card-title {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: 1.05rem !important;
+            margin-bottom: .6rem;
+
+            .bi {
+                color: #a56eff;
+            }
+        }
+    }
+
+    .ai-highlight {
+        padding: 1rem 1.25rem;
+        background: var(--bs-body-bg);
+        border-left: 4px solid var(--highlight-color);
+        border-radius: .5rem;
+
+        .bi {
+            font-size: 1.5rem;
+            color: var(--highlight-color);
+        }
+    }
+
+    .result-item {
+        .result-data {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--font-color-00);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--font-color-00);
+            font-size: 1.5rem;
+            font-weight: 700;
+            white-space: nowrap;
+
+            @media (max-width: 767.98px) {
+                width: 64px;
+                height: 64px;
+                font-size: 1rem;
+            }
+        }
+
+        .result-data-desc h4 {
+            font-size: 1.125rem;
+            color: var(--font-color-00);
+        }
+    }
+
+    .section-heading {
+        font-size: 1.75rem;
+        font-weight: 900;
+        letter-spacing: .1rem;
+        color: var(--font-color-00);
+    }
+
+    .text-highlight {
+        color: var(--highlight-color) !important;
+        font-weight: 600;
+    }
+
+    #main-app & .leadgen-section.section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+
+        .section-heading {
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .intro {
+            line-height: 1.8;
+        }
+
+        .leadgen-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+
+            .btn {
+                gap: .35rem;
+                min-height: 44px;
+                padding: .4rem 1.5rem;
+                border-radius: 2rem;
+            }
+
+            .bi {
+                font-size: 1.4rem;
+                line-height: 1;
+            }
+        }
+    }
+
+    .case-note {
+        font-size: .9rem;
+    }
+}

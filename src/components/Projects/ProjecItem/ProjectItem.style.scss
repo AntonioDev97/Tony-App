@@ -1,0 +1,140 @@
+.project-element {
+    --project-highlight: #629feb;
+    position: relative; // anchor for the title's stretched-link
+    background-color: var(--bs-body-bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+
+    [data-bs-theme="light"] & {
+        --project-highlight: #3583e5;
+    }
+
+    .project-thumb-container {
+        display: flex;
+        align-items: center;
+        background-color: var(--main-container-bg);
+        border-radius: .5rem;
+        overflow: hidden;
+
+        .project-thumb {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            max-height: 177px;
+            transition: transform .35s ease;
+        }
+    }
+
+    .project-title a {
+        color: var(--font-color-00);
+        text-decoration: none;
+        transition: color .25s ease;
+
+        // Remove the default link outline: the whole card shows the focus ring instead
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    .project-arrow {
+        display: inline-block;
+        margin-left: .15rem;
+        vertical-align: middle;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+
+    &.is-clickable {
+        cursor: pointer;
+    }
+
+    // Hover effect only for cards that link to a case study
+    &.is-clickable:hover,
+    &.is-clickable:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--project-highlight);
+        box-shadow: 0 .75rem 1.75rem rgba(0, 0, 0, .18);
+
+        .project-thumb {
+            transform: scale(1.04);
+        }
+
+        .project-title a {
+            color: var(--project-highlight);
+        }
+
+        .project-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    &:has(a:focus-visible) {
+        outline: 2px solid var(--project-highlight);
+        outline-offset: 3px;
+    }
+
+    .project-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: -.25rem 0 1rem;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .2rem .7rem;
+            border-radius: 2rem;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--font-color-00);
+            background: var(--main-container-bg);
+
+            .bi {
+                color: #42be65;
+            }
+        }
+    }
+
+    .project-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        row-gap: 1.8rem;
+
+        // Lift each logo above the stretched-link overlay so its tooltip can show on hover
+        .tech-item {
+            position: relative;
+            z-index: 2;
+            cursor: default;
+        }
+    }
+
+    @media (max-width: 992px) {
+        padding: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        .project-thumb,
+        .project-arrow {
+            transition: none;
+        }
+
+        &:hover,
+        &:focus-within {
+            transform: none;
+
+            .project-thumb {
+                transform: none;
+            }
+        }
+    }
+}
