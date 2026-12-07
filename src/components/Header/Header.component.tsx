@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import './_header.style.scss';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface Props {
   defaultTheme: "light" | "dark";
@@ -11,6 +12,7 @@ interface Props {
 const Header: React.FC<Props> = ({ defaultTheme }: Props) => {
   const { theme, toggleTheme } = useTheme(defaultTheme);
   const [isScrolled, setIsScrolled] = useState(false);
+  const isContactPage = usePathname() === '/contact';
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -72,8 +74,15 @@ const Header: React.FC<Props> = ({ defaultTheme }: Props) => {
           </button>
           <SocialList dropdown />
         </div>
-        <Link href="/contact" className="btn btn-contact">
-          Contact Me
+        <Link
+          href="/contact"
+          className={`btn btn-contact ${isContactPage ? 'is-active' : ''}`}
+          aria-label="Contact Me"
+          aria-current={isContactPage ? 'page' : undefined}
+        >
+          <i className="bi bi-chat-dots" aria-hidden="true" />
+          {/* Hidden on small screens, where the button becomes an icon circle */}
+          <span className="btn-contact-text">Contact Me</span>
         </Link>
       </header>
     </div>

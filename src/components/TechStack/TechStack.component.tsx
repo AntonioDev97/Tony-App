@@ -7,12 +7,16 @@ interface Props {
     size?: 'sm'|'md'
 }
 
+const SIZES_PX = { sm: 25, md: 50 };
+
 // Display names for logo files whose name differs from the product name
 const LABELS: Record<string, string> = {
     NextJs: 'Next.js',
     Node: 'Node.js',
     watsonx: 'watsonx.ai',
     IBMCloud: 'IBM Cloud',
+    IBMCloudDatabases: 'IBM Cloud Databases',
+    Spring: 'Spring Boot',
     Cirrus: 'Cirrus CI/CD',
     AWS: 'AWS Cloud',
     Vue: 'Vue.js',
@@ -22,7 +26,7 @@ const LABELS: Record<string, string> = {
 };
 
 const TechStack: React.FC<Props> = ({ items, size='sm' }: Props) => {
-    const sizePx: number = size == 'md' ? 50 : 25;
+    const sizePx: number = SIZES_PX[size];
 
     return (
     <ul className="tech-stack" aria-label="Tech stack">

@@ -4,6 +4,10 @@
 }
 
 .header-container {
+    // Every header item shares this row so their centers line up
+    --header-row-top: 1rem;
+    --header-row-height: 38px;
+
     transition: background 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
     background: transparent;
     padding: 0 24px !important;
@@ -18,9 +22,11 @@
 
     .menu-toggler {
         position: absolute;
-        top: 1rem;
+        top: var(--header-row-top);
         left: 0;
-        display: block;
+        display: flex;
+        align-items: center;
+        height: var(--header-row-height);
         color: var(--top-header-color);
         border-radius: 6px;
         text-align: center;
@@ -30,8 +36,11 @@
 
     .mode-toggle {
         position: absolute;
-        top: 1.2rem;
+        top: var(--header-row-top);
         left: 50px;
+        display: flex;
+        align-items: center;
+        height: var(--header-row-height);
 
         .toggle {
             display: none;
@@ -115,7 +124,7 @@
         padding: 0;
         list-style: none;
         position: absolute;
-        top: 1rem;
+        top: var(--header-row-top);
         left: 50%;
         transform: translateX(-50%);
 
@@ -172,21 +181,82 @@
     }
 
     .btn-contact {
+        --contact-color: var(--primary-active); // same coral as the active navbar icon
         position: absolute;
+        top: var(--header-row-top);
         right: 0;
-        padding: 0.5rem 1.25rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45rem;
+        height: var(--header-row-height);
+        padding: 0 1.25rem;
         font-size: 0.875rem;
-        background-color: #fe4d43;
         font-weight: bold;
-        outline: none;
+        line-height: 1;
+        color: #fff;
+        background-color: var(--contact-color);
+        border: 2px solid var(--contact-color);
         border-radius: 2rem;
         text-decoration: none;
-        color: #fff;
+        transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 
+        .bi {
+            display: flex;
+            font-size: 1rem;
+            line-height: 1;
+
+            // Bootstrap Icons nudge glyphs down to sit on a text baseline; undo it so flex centers the icon
+            &::before {
+                vertical-align: 0;
+            }
+        }
+
+        // Trim the empty space reserved above capitals and below the baseline,
+        // so the visible letters (not the text box) are what gets centered
+        .btn-contact-text {
+            text-box: trim-both cap alphabetic;
+        }
+
+        // Soft hover: the coral just deepens a little
         &:hover {
-            background: var(--primary-active);
-            border-color: var(--primary-active);
+            --contact-hover: color-mix(in srgb, var(--contact-color) 88%, #000);
             color: #fff;
+            background-color: var(--contact-hover);
+            border-color: var(--contact-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--contact-color);
+            outline-offset: 3px;
+        }
+
+        // Already on /contact: show it as the current page, not a call to action
+        &.is-active {
+            color: var(--contact-color);
+            background-color: transparent;
+            border-color: var(--contact-color);
+            cursor: default;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    // Small screens: the button becomes an icon circle the size of the social buttons
+    @media (max-width: 575.98px) {
+        .btn-contact {
+            width: var(--header-row-height);
+            padding: 0;
+
+            .bi {
+                font-size: 1.05rem;
+            }
+        }
+
+        .btn-contact-text {
+            display: none;
         }
     }
 
@@ -195,18 +265,12 @@
             display: none;
         }
 
+        // Sits just left of the icon-only contact button
         .social-dropdown {
             display: inline-block;
-            right: 8.8rem;
             position: absolute;
-        }
-    }
-
-    @media (max-width: 320px)  {
-        .social-dropdown {
-            display: inline-block;
-            right: 8rem;
-            position: absolute;
+            top: var(--header-row-top);
+            right: calc(var(--header-row-height) + 1rem);
         }
     }
 }
