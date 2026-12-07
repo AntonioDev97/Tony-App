@@ -169,7 +169,7 @@ const AboutPage: React.FC = () => {
                     The technologies I use every day to design, build and ship production software.
                 </p>
                 <div className="about-stack">
-                    <TechStack items={techStack} size='lg' />
+                    <TechStack items={techStack} size='md' />
                 </div>
                 <div className="row g-4 mt-5">
                     <div className="col-12 col-lg-6">

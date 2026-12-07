@@ -4,10 +4,10 @@ import './_TechStack.style.scss';
 
 interface Props {
     items: string[];
-    size?: 'sm'|'md'|'lg'
+    size?: 'sm'|'md'
 }
 
-const SIZES_PX = { sm: 25, md: 50, lg: 60 };
+const SIZES_PX = { sm: 25, md: 50 };
 
 // Display names for logo files whose name differs from the product name
 const LABELS: Record<string, string> = {

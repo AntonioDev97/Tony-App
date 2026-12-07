@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/',
-        destination: '/resume',
+        destination: '/about',
         permanent: true
       },
     ]

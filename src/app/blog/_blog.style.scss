@@ -1,0 +1,353 @@
+// Shared by /blog and /blog/[slug] (layout based on the Profolio blog template)
+.blog-pages {
+    --highlight-color: #629feb;
+
+    [data-bs-theme="light"] & {
+        --highlight-color: #3583e5;
+    }
+
+    .intro-holder {
+        .intro-name {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 0.2rem;
+            color: var(--font-color-00);
+        }
+
+        .profile-intro {
+            margin: 1.5rem auto;
+        }
+    }
+
+    .blog-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-top: 2rem;
+
+        .btn {
+            gap: .4rem;
+            min-height: 44px;
+            padding: .4rem 1.5rem !important;
+            border-radius: 2rem;
+            letter-spacing: .02rem;
+        }
+
+        .bi {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+    }
+
+    // Cards without the floating profile image don't need its top padding
+    #main-app & .blog-section.section,
+    #main-app & .post-section.section {
+        padding: 3rem;
+        border-radius: .5rem;
+
+        @media (max-width: 991.98px) {
+            padding: 2.5rem 1.5rem;
+        }
+    }
+
+    // Shared bits: meta line and tags
+    .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .4rem 1.25rem;
+        font-size: .875rem;
+
+        .list-inline-item {
+            margin: 0;
+        }
+
+        .bi {
+            color: var(--highlight-color);
+            margin-right: .2rem;
+        }
+    }
+
+    .post-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+
+        .list-inline-item {
+            margin: 0;
+            padding: .2rem .75rem;
+            border-radius: 2rem;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--font-color-00);
+            background: var(--main-container-bg);
+        }
+    }
+
+    // ---------- /blog ----------
+    .post-item {
+        position: relative; // anchor for the title's stretched-link
+        padding: 1.5rem;
+        background: var(--bs-body-bg);
+        border: 1px solid transparent;
+        border-radius: 10px;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+
+        // Same image box as the project cards
+        .post-thumb-container {
+            display: flex;
+            align-items: center;
+            background-color: var(--main-container-bg);
+            border-radius: .5rem;
+            overflow: hidden;
+            padding-top: .75rem;
+            padding-bottom: .75rem;
+        }
+
+        .post-thumb {
+            width: 100%;
+            height: auto;
+            transition: transform .35s ease;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: .75rem;
+
+            a {
+                color: var(--font-color-00);
+                text-decoration: none;
+                transition: color .25s ease;
+
+                &:focus-visible {
+                    outline: none;
+                }
+            }
+        }
+
+        .post-meta {
+            margin-bottom: .75rem;
+        }
+
+        .post-excerpt {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        &:hover,
+        &:focus-within {
+            transform: translateY(-4px);
+            border-color: var(--highlight-color);
+            box-shadow: 0 .75rem 1.75rem rgba(0, 0, 0, .18);
+
+            .post-thumb {
+                transform: scale(1.04);
+            }
+
+            .post-title a {
+                color: var(--highlight-color);
+            }
+        }
+
+        &:has(a:focus-visible) {
+            outline: 2px solid var(--highlight-color);
+            outline-offset: 3px;
+        }
+    }
+
+    .post-list li + li {
+        margin-top: 1.5rem;
+    }
+
+    .more-posts {
+        margin-top: 2rem;
+        font-size: .9375rem;
+
+        .bi {
+            color: var(--highlight-color);
+            margin-right: .3rem;
+        }
+    }
+
+    // ---------- /blog/[slug] ----------
+    #main-app & .post-section.section {
+        margin-top: 1.5rem;
+    }
+
+    .back-link {
+        gap: .1rem;
+        font-size: .9rem;
+        font-weight: 600;
+        color: var(--highlight-color);
+        text-decoration: none;
+        margin-bottom: 1.5rem;
+
+        .bi {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .post-header {
+        margin-bottom: 2rem;
+
+        .post-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--font-color-00);
+            margin-bottom: 1rem;
+
+            @media (max-width: 767.98px) {
+                font-size: 1.5rem;
+            }
+        }
+
+        .author-img {
+            margin-right: .5rem;
+            vertical-align: middle;
+        }
+
+        a {
+            color: var(--font-color-00);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--highlight-color);
+            }
+        }
+    }
+
+    .post-cover {
+        width: 100%;
+        height: auto;
+        margin-bottom: 2.5rem;
+    }
+
+    .post-body {
+        font-size: 1.0625rem;
+        line-height: 1.8;
+
+        p,
+        ul {
+            margin-bottom: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            p {
+                text-align: justify;
+            }
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--font-color-00);
+            margin: 2.5rem 0 1rem;
+        }
+
+        strong {
+            color: var(--font-color-00);
+        }
+
+        li + li {
+            margin-top: .5rem;
+        }
+
+        .post-quote {
+            margin: 2rem 0;
+            padding: 1rem 1.5rem;
+            border-left: 4px solid var(--highlight-color);
+            background: var(--bs-body-bg);
+            border-radius: 0 .5rem .5rem 0;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--font-color-00);
+        }
+
+        .post-code {
+            margin: 1.5rem 0;
+            padding: 1.25rem 1.5rem;
+            background: #0b1220;
+            color: #d7dde9;
+            border-radius: .5rem;
+            font-size: .875rem;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+    }
+
+    .post-footer {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--hr-color-00);
+
+        // The post card already uses --main-container-bg, so the pills need the contrasting color
+        .post-tags .list-inline-item {
+            background: var(--bs-body-bg);
+        }
+    }
+
+    .post-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1.5rem;
+
+        a {
+            color: var(--highlight-color);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // ---------- Call to action (matches the case study pages) ----------
+    #main-app & .cta-section.section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .cta-heading {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--highlight-color);
+        margin-bottom: 1.25rem;
+    }
+
+    .cta-intro {
+        line-height: 1.8;
+    }
+
+    .cta-section .blog-actions {
+        margin-top: 2.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .post-item,
+        .post-thumb {
+            transition: none;
+        }
+
+        .post-item:hover,
+        .post-item:focus-within {
+            transform: none;
+
+            .post-thumb {
+                transform: none;
+            }
+        }
+    }
+}
