@@ -50,8 +50,8 @@ const features = [
     { title: 'Integrations & reporting', text: 'Slack, GitHub and Box integrations, participation summaries, key reports and data export.' },
 ];
 
-// logo: file name in /assets/images/logos/tech, or a Bootstrap icon when there is no logo
-const techStack: { name: string; logo?: string; icon?: string; variant?: 'cloud' }[] = [
+// logo: file name in /assets/images/logos/tech
+const techStack: { name: string; logo: string }[] = [
     { name: 'JavaScript', logo: 'JavaScript' },
     { name: 'TypeScript', logo: 'TypeScript' },
     { name: 'React', logo: 'React' },
@@ -60,16 +60,16 @@ const techStack: { name: string; logo?: string; icon?: string; variant?: 'cloud'
     { name: 'GraphQL', logo: 'GraphQL' },
     { name: 'MongoDB', logo: 'MongoDB' },
     { name: 'Jest', logo: 'Jest' },
-    { name: 'watsonx.ai', icon: 'bi-stars' },
-    { name: 'IBM Cloud', icon: 'bi-cloud-check', variant: 'cloud' },
-    { name: 'Cirrus CI/CD', icon: 'bi-arrow-repeat', variant: 'cloud' },
-    { name: 'Kubernetes', icon: 'bi-gear-wide-connected', variant: 'cloud' },
+    { name: 'watsonx.ai', logo: 'watsonx' },
+    { name: 'IBM Cloud', logo: 'IBMCloud' },
+    { name: 'Cirrus CI/CD', logo: 'Cirrus' },
+    { name: 'Kubernetes', logo: 'Kubernetes' },
 ];
 
 const cloud = [
-    { icon: 'bi-arrow-repeat', title: 'CI/CD with Cirrus', text: 'Automated build, test and deployment pipelines, so every change ships the same way, safely and quickly.' },
-    { icon: 'bi-gear-wide-connected', title: 'Kubernetes', text: 'The front end and API run as containers in Kubernetes pods, which makes the platform easy to scale and keeps environments consistent.' },
-    { icon: 'bi-database-check', title: 'Managed database', text: 'Data lives in a managed database on IBM Cloud, with backups and high availability handled by the platform.' },
+    { logo: 'Cirrus', title: 'CI/CD with Cirrus', text: 'Automated build, test and deployment pipelines, so every change ships the same way, safely and quickly.' },
+    { logo: 'Kubernetes', title: 'Kubernetes', text: 'The front end and API run as containers in Kubernetes pods, which makes the platform easy to scale and keeps environments consistent.' },
+    { logo: 'IBMCloudDatabases', title: 'Managed database', text: 'Data lives in a managed database on IBM Cloud, with backups and high availability handled by the platform.' },
 ];
 
 const aiFeatures = [
@@ -185,7 +185,7 @@ const OICProjectPage: React.FC = () => {
                 <div className="d-flex flex-column gap-3 mb-5">
                     {cloud.map(c => (
                         <div key={c.title} className="cloud-card d-flex align-items-start gap-3">
-                            <i className={`bi ${c.icon}`} aria-hidden="true" />
+                            <Image src={`/assets/images/logos/tech/${c.logo}.svg`} alt="" width={40} height={40} className="cloud-card-logo" />
                             <div>
                                 <h5 className="cloud-card-title">{c.title}</h5>
                                 <p className="mb-0">{c.text}</p>
@@ -197,9 +197,7 @@ const OICProjectPage: React.FC = () => {
                 <ul className="tech-grid list-unstyled mb-0">
                     {techStack.map(t => (
                         <li key={t.name} className="tech-tile">
-                            {t.logo
-                                ? <Image src={`/assets/images/logos/tech/${t.logo}.svg`} alt={`${t.name} logo`} width={40} height={40} className="rounded" />
-                                : <i className={`bi ${t.icon} tech-tile-icon ${t.variant || ''}`} aria-hidden="true" />}
+                            <Image src={`/assets/images/logos/tech/${t.logo}.svg`} alt={`${t.name} logo`} width={40} height={40} className="rounded" />
                             <span>{t.name}</span>
                         </li>
                     ))}
