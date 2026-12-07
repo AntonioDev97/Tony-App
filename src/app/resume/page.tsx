@@ -20,7 +20,7 @@ const ResumePage: React.FC = () => {
                         width={200} height={200}
                     />
                     <h2 className="resume-name text-uppercase">Antonio Olvera </h2>
-                    <div className="resume-role-title text-uppercase">Software Engineer</div>
+                    <div className="resume-role-title text-uppercase">Senior Full-Stack Engineer | AI</div>
                     <div className="resume-contact mt-4">
                         <ul className="resume-contact-list list-unstyled list-inline mb-0">
                             <li className="list-inline-item"><i className="resume-contact-icon bi bi-telephone-inbound me-2"></i> +52 241 110 96 70</li>
@@ -39,10 +39,11 @@ const ResumePage: React.FC = () => {
                                 About Me
                             </h3>
                             <div className="resume-about-me text-justify">
-                                I’m a passionate full-stack developer who has loved building creative,
-                                efficient solutions since I was 15. I thrive in collaborative environments,
-                                constantly improving my skills while working with diverse teams and technologies worldwide.
-                                I believe we can make a real difference by helping each other and using technology to build a better world.
+                                I’m a passionate full-stack engineer who has loved building creative, efficient
+                                solutions since I was 15. For the past 2 years I’ve focused on AI, integrating
+                                IBM watsonx.ai, building agents and orchestrations, and working daily with Claude,
+                                GitHub Copilot and OpenAI. I thrive in collaborative global teams and believe
+                                technology can help build a better world.
                             </div>
                         </section>
                         <hr />
@@ -68,12 +69,12 @@ const ResumePage: React.FC = () => {
                                     </div>
                                     <div className="resume-timeline-item-desc">
                                         <ul className="resume-timeline-list">
-                                            <li>Design and develop scalable full-stack solutions <strong>(React, Next.js, Node.js, Express, GraphQL)</strong> including web apps and REST APIs.</li>
-                                            <li>Get legacy system migrations into unified, <strong>high-performance platforms serving 50K+ weekly users</strong>, implementing <strong>SSO</strong> and <strong>RBAC</strong> architectures.</li>
-                                            <li>Ensure <strong>high</strong> code quality through <strong>unit testing</strong>, <strong>Storybook</strong> documentation, performance <strong>optimization</strong>, and engineering <strong>best</strong> practices.</li>
-                                            <li><strong>Open Innovation Community (OIC): </strong>Migrated <strong>5</strong> legacy applications into one modular and <strong>robust</strong> platform. Implemented advanced <strong>role</strong> management, session control, <strong>SSO</strong> authentication, and supported <strong>50K+</strong> weekly users.</li>
-                                            <li><strong>Emailer Application: </strong>Built a platform managing <strong>500K+ emails per month</strong>, including template management, segmentation, distribution logic, and interactive performance metrics (delivery, opens, clicks).</li>
-                                            <li><strong>InnerSource Portal:</strong> Developed a <strong>React-based</strong> front-end application to <strong>manage</strong> and <strong>track</strong> internal collaborative projects across the organization. Implemented user preference management and participation <strong>workflows</strong> to improve visibility and <strong>cross-team</strong> contribution.</li>
+                                            <li><strong>AI Engineering (last 2 years):</strong> Integrated the <strong>IBM watsonx.ai</strong> API and built <strong>AI agents</strong> and <strong>multi-agent orchestrations</strong> that combine <strong>GitHub issues</strong>, <strong>Slack</strong> channels and <strong>S3</strong> buckets to generate email templates automatically, plus <strong>AI-assisted fields</strong> for in-app user support.</li>
+                                            <li>Design and build scalable full-stack solutions <strong>(React, Next.js, Node.js, Express, GraphQL)</strong>, deployed on <strong>IBM Cloud</strong> with <strong>Kubernetes</strong> and <strong>CI/CD</strong>, ensuring quality with <strong>unit testing</strong>, <strong>Storybook</strong> and performance <strong>optimization</strong>.</li>
+                                            <li><strong>Open Innovation Community (OIC): </strong>Migrated <strong>5</strong> legacy apps into one modular platform serving <strong>50K+</strong> weekly users, with <strong>SSO</strong>, <strong>RBAC</strong>, session control and <strong>watsonx.ai</strong> assistance.</li>
+                                            <li><strong>Emailer Application: </strong>Platform sending <strong>500K+ emails per month</strong> with templates, segmentation, distribution logic, engagement metrics and <strong>AI-generated</strong> templates, powered by <strong>SendGrid</strong> and <strong>IBM Event Notifications</strong>.</li>
+                                            <li><strong>InnerSource Portal:</strong> <strong>React</strong> app to <strong>manage</strong> and <strong>track</strong> internal collaborative projects, with participation <strong>workflows</strong> that boost <strong>cross-team</strong> contribution.</li>
+                                            <li>Daily <strong>AI-assisted development</strong> with <strong>Claude</strong>, <strong>GitHub Copilot</strong> and <strong>OpenAI</strong>, applying <strong>prompt engineering</strong> best practices.</li>
                                         </ul>
                                     </div>
                                 </article>
@@ -145,7 +146,7 @@ const ResumePage: React.FC = () => {
                                         <ul className="resume-timeline-list">
                                             <li>Developed and maintained multiple platforms and modules using the <strong>MEAN</strong> stack, <strong>Java</strong>, <strong>Node.js</strong>, and front-end frameworks <strong>(Angular, React, HTML5, CSS3, SASS, Bootstrap, TypeScript)</strong>.</li>
                                             <li>Built <strong>mobile applications</strong> with <strong>Ionic</strong> and <strong>React</strong>, enhancing <strong>UX/UI</strong> for internal and customer-facing tools.</li>
-                                            <li>Managed databases <strong>(SQL, MongoDB, MySQL, ProgressSQL)</strong> and integrated <strong>IBM e-commerce systems (WCS, OMS)</strong> for multi-project deployments.</li>
+                                            <li>Managed databases <strong>(SQL, MongoDB, MySQL, PostgreSQL)</strong> and integrated <strong>IBM e-commerce systems (WCS, OMS)</strong> for multi-project deployments.</li>
                                             <li>Collaborated in agile workflows <strong>(SCRUM)</strong>, implemented <strong>RESTful APIs</strong>, resolved bugs, and coordinated with international teams in <strong>English</strong> for <strong>effective</strong> team collaboration.</li>
                                         </ul>
                                     </div>
@@ -162,7 +163,7 @@ const ResumePage: React.FC = () => {
                             </h3>
                             <ul className="list-unstyled">
                                 <li className="mb-2">
-                                    <div className="resume-skill-name"><span>JavaScript</span><span className='skill-level'>Expert</span></div>
+                                    <div className="resume-skill-name"><span>TypeScript, JavaScript</span><span className='skill-level'>Expert</span></div>
                                     <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={98} aria-valuemin={0} aria-valuemax={100}>
                                         <div className="progress-bar resume-progress-bar" style={{ width: "98%" }}></div>
                                     </div>
@@ -187,13 +188,13 @@ const ResumePage: React.FC = () => {
                                     </div>
                                 </li>
                                 <li className="mb-2">
-                                    <div className="resume-skill-name"><span>MongoDB</span><span className='skill-level'>Advanced</span></div>
-                                    <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={87} aria-valuemin={0} aria-valuemax={100}>
-                                        <div className="progress-bar resume-progress-bar" style={{ width: "87%" }}></div>
+                                    <div className="resume-skill-name"><span>AI Agents, Prompts, LLMs</span><span className='skill-level'>Advanced</span></div>
+                                    <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={88} aria-valuemin={0} aria-valuemax={100}>
+                                        <div className="progress-bar resume-progress-bar" style={{ width: "88%" }}></div>
                                     </div>
                                 </li>
                                 <li className="mb-2">
-                                    <div className="resume-skill-name"><span>SQL Databases </span><span className='skill-level'>Advanced</span></div>
+                                    <div className="resume-skill-name"><span>MongoDB, SQL Databases</span><span className='skill-level'>Advanced</span></div>
                                     <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={87} aria-valuemin={0} aria-valuemax={100}>
                                         <div className="progress-bar resume-progress-bar" style={{ width: "87%" }}></div>
                                     </div>
@@ -211,15 +212,15 @@ const ResumePage: React.FC = () => {
                                     </div>
                                 </li>
                                 <li className="mb-2">
-                                    <div className="resume-skill-name"><span>AI, TypeScript</span><span className='skill-level'>Intermediate</span></div>
+                                    <div className="resume-skill-name"><span>Angular, Vue.js</span><span className='skill-level'>Intermediate</span></div>
                                     <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={75} aria-valuemin={0} aria-valuemax={100}>
                                         <div className="progress-bar resume-progress-bar" style={{ width: "75%" }}></div>
                                     </div>
                                 </li>
                                 <li className="mb-2">
-                                    <div className="resume-skill-name"><span>Angular, Vue.js</span><span className='skill-level'>Intermediate</span></div>
-                                    <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={75} aria-valuemin={0} aria-valuemax={100}>
-                                        <div className="progress-bar resume-progress-bar" style={{ width: "75%" }}></div>
+                                    <div className="resume-skill-name"><span>Java, Spring Boot</span><span className='skill-level'>Intermediate</span></div>
+                                    <div className="progress resume-progress" role="progressbar" aria-label="Basic example" aria-valuenow={72} aria-valuemin={0} aria-valuemax={100}>
+                                        <div className="progress-bar resume-progress-bar" style={{ width: "72%" }}></div>
                                     </div>
                                 </li>
                                 <li className="mb-2">
@@ -262,7 +263,7 @@ const ResumePage: React.FC = () => {
                                 <li>
                                     <div className="resume-degree font-weight-bold">IBM Certified Advocate - Cloud v2</div>
                                     <div className="resume-degree-org">IBM - March 2023</div>
-                                    <div className="resume-degree-time">Cloud Introduction, Cloud Arquitecture, Node.js, IBM Cloud Services</div>
+                                    <div className="resume-degree-time">Cloud Introduction, Cloud Architecture, Node.js, IBM Cloud Services</div>
                                 </li>
                             </ul>
                         </section>
@@ -337,7 +338,7 @@ const ResumePage: React.FC = () => {
                                     <a href="#">IBM - OIC Platform</a>
                                 </h4>
                                 <div className="project-item-desc">
-                                    Migrated <strong>5</strong> apps into a single platform with <strong>Next.js</strong>, <strong>React</strong>, <strong>Node.js</strong>, <strong>GraphQL</strong>, <strong>SSO</strong>, serving <strong>50K+</strong> users/week.
+                                    Migrated <strong>5</strong> apps into a single platform with <strong>Next.js</strong>, <strong>React</strong>, <strong>GraphQL</strong>, <strong>SSO</strong> and <strong>watsonx.ai</strong>, serving <strong>50K+</strong> users/week.
                                 </div>
                             </div>
                             <div className="project-item">
@@ -346,7 +347,7 @@ const ResumePage: React.FC = () => {
                                     <a href="#">IBM - Emailer App</a>
                                 </h4>
                                 <div className="project-item-desc">
-                                    Built email system sending <strong>500K+</strong> emails/month with templates, <strong>metrics</strong>, and <strong>CI/CD</strong>.
+                                    Built email system sending <strong>500K+</strong> emails/month with <strong>AI agents</strong>, templates, <strong>metrics</strong> and <strong>CI/CD</strong>.
                                 </div>
                             </div>
                             <div className="project-item">
